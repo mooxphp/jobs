@@ -9,18 +9,18 @@ use Filament\Actions\ViewAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
+use Moox\Core\Entities\BaseResource;
 use Moox\Core\Traits\Tabs\HasResourceTabs;
 use Moox\Jobs\Models\FailedJob;
 use Moox\Jobs\Resources\JobsFailedResource\Pages\ListFailedJobs;
 use Override;
 
-class JobsFailedResource extends Resource
+class JobsFailedResource extends BaseResource
 {
     use HasResourceTabs;
 
@@ -50,8 +50,8 @@ class JobsFailedResource extends Resource
                 TextInput::make('queue')->disabled()->label(__('jobs::translations.queue')),
 
                 // make text a little bit smaller because often a complete Stack Trace is shown:
-                TextArea::make('exception')->disabled()->columnSpan(4)->extraInputAttributes(['style' => 'font-size: 80%;'])->label(__('jobs::translations.connection')),
-                TextArea::make('payload')->disabled()->columnSpan(4)->label(__('jobs::translations.payload')),
+                Textarea::make('exception')->disabled()->columnSpan(4)->extraInputAttributes(['style' => 'font-size: 80%;'])->label(__('jobs::translations.connection')),
+                Textarea::make('payload')->disabled()->columnSpan(4)->label(__('jobs::translations.payload')),
             ])->columns(4);
     }
 

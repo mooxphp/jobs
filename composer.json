@@ -21,10 +21,10 @@
         }
     ],
     "require": {
-        "moox/core": "5.0.12"
+        "moox/core": "5.1.1"
     },
     "require-dev": {
-        "moox/devtools": "5.0.12"
+        "moox/devtools": "5.1.1"
     },
     "autoload": {
         "psr-4": {
